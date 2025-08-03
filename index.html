@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Delicious Recipe Blog</title>
+    <!-- Tailwind CSS CDN for easy styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="style.css" rel="stylesheet">
+    </head>
+<body class="min-h-screen flex flex-col items-center p-4 sm:p-6 md:p-8">
+
+    <!-- Header Section -->
+    <!-- Darkened pink gradient to from-pink-500 and to-rose-600 -->
+    <header class="w-full max-w-6xl bg-gradient-to-r from-pink-500 to-rose-600 text-white p-6 rounded-xl shadow-lg mb-8 text-center">
+        <h1 class="text-4xl font-bold mb-4">My Delicious Recipe Blog</h1>
+        <p class="text-lg opacity-90">Discover amazing recipes from around the world!</p>
+
+        <!-- Navigation and Filter Controls -->
+        <nav class="mt-6 flex flex-col sm:flex-row justify-center items-center gap-4">
+            <input type="text" id="searchInput" placeholder="Search by title, description, or ingredient..."
+                   class="p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-pink-500 focus:border-transparent transition duration-200 w-full sm:w-auto flex-grow max-w-md bg-white text-gray-800 shadow-sm">
+
+            <select id="cuisineFilter"
+                    class="p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-pink-500 focus:border-transparent transition duration-200 w-full sm:w-auto bg-white text-gray-800 shadow-sm">
+                <option value="">All Cuisines</option>
+                <!-- Options will be dynamically populated by JavaScript -->
+            </select>
+
+            <select id="ingredientFilter"
+                    class="p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-pink-500 focus:border-transparent transition duration-200 w-full sm:w-auto bg-white text-gray-800 shadow-sm">
+                <option value="">All Ingredients</option>
+                <!-- Options will be dynamically populated by JavaScript -->
+            </select>
+        </nav>
+    </header>
+
+    <!-- Main Content Area - Recipe Cards -->
+    <main id="recipeContainer" class="w-full max-w-6xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pb-10">
+        <!-- Recipe cards will be dynamically loaded here by JavaScript -->
+    </main>
+
+    <!-- Recipe Details Modal -->
+    <div id="recipeModal" class="modal hidden">
+        <div class="modal-content bg-white p-6 rounded-xl shadow-2xl relative max-w-3xl w-11/12 overflow-y-auto max-h-[90vh]">
+            <!-- Close button -->
+            <button class="close-button absolute top-4 right-4 text-gray-500 hover:text-gray-900 text-3xl font-bold cursor-pointer transition-transform duration-200 transform hover:rotate-90">
+                &times;
+            </button>
+
+            <!-- Modal Recipe Image -->
+            <img id="modalRecipeImage" src="" alt="Recipe Image" class="w-full h-64 object-cover rounded-lg mb-4 shadow-md">
+
+            <!-- Modal Recipe Title -->
+            <h2 id="modalRecipeTitle" class="text-3xl font-bold text-gray-800 mb-4"></h2>
+
+            <!-- Ingredients Section -->
+            <h3 class="text-2xl font-semibold text-gray-700 mb-2">Ingredients:</h3>
+            <ul id="modalRecipeIngredients" class="list-disc list-inside text-gray-600 mb-6 space-y-1">
+                <!-- Ingredients will be loaded here by JavaScript -->
+            </ul>
+
+            <!-- Instructions Section -->
+            <h3 class="text-2xl font-semibold text-gray-700 mb-2">Instructions:</h3>
+            <p id="modalRecipeInstructions" class="text-gray-600 leading-relaxed">
+                <!-- Instructions will be loaded here by JavaScript -->
+            </p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+
